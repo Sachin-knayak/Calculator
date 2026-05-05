@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+
+<body class="bg-dark d-flex justify-content-center align-items-center vh-100">
+    <div class="card bg-secondary p-4 shadow-lg" style="width: 400px;">
+        <input id="result" class="form-control bg-dark text-white text-end mb-4 py-3 fs-2" readonly>
+
+        <div class="container-fluid">
+            <div class="row g-3">
+                <!-- Row 1 -->
+                <div class="col-3"><button class="btn btn-danger w-100 py-3 fs-4" onclick="clearCalDisplay()">AC</button></div>
+                <div class="col-3"><button class="btn btn-danger w-100 py-3 fs-4" onclick="deleteCalDisplay()">C</button></div>
+                <div class="col-3"><button class="btn btn-warning w-100 py-3 fs-4" onclick="calDisplay('*')">*</button></div>
+                <div class="col-3"><button class="btn btn-warning w-100 py-3 fs-4" onclick="calDisplay('-')">-</button></div>
+
+                <!-- Row 2 -->
+                <div class="col-3"><button class="btn btn-dark w-100 py-3 fs-4" onclick="calDisplay('7')">7</button></div>
+                <div class="col-3"><button class="btn btn-dark w-100 py-3 fs-4" onclick="calDisplay('8')">8</button></div>
+                <div class="col-3"><button class="btn btn-dark w-100 py-3 fs-4" onclick="calDisplay('9')">9</button></div>
+                <div class="col-3"><button class="btn btn-warning w-100 py-3 fs-4" onclick="calDisplay('/')">/</button></div>
+
+                <!-- Row 3 -->
+                <div class="col-3"><button class="btn btn-dark w-100 py-3 fs-4" onclick="calDisplay('4')">4</button></div>
+                <div class="col-3"><button class="btn btn-dark w-100 py-3 fs-4" onclick="calDisplay('5')">5</button></div>
+                <div class="col-3"><button class="btn btn-dark w-100 py-3 fs-4" onclick="calDisplay('6')">6</button></div>
+                <div class="col-3"><button class="btn btn-warning w-100 py-3 fs-4" onclick="calDisplay('+')">+</button></div>
+
+                <!-- Row 4 -->
+                <div class="col-3"><button class="btn btn-dark w-100 py-3 fs-4" onclick="calDisplay('1')">1</button></div>
+                <div class="col-3"><button class="btn btn-dark w-100 py-3 fs-4" onclick="calDisplay('2')">2</button></div>
+                <div class="col-3"><button class="btn btn-dark w-100 py-3 fs-4" onclick="calDisplay('3')">3</button></div>
+                <div class="col-3"><button class="btn btn-success w-100 py-3 fs-4" onclick="calculateResult()">=</button></div>
+
+                <!-- Row 5 -->
+                <div class="col-6"><button class="btn btn-dark w-100 py-3 fs-4" onclick="calDisplay('0')">0</button></div>
+                <div class="col-3"><button class="btn btn-dark w-100 py-3 fs-4" onclick="calDisplay('00')">00</button></div>
+                <div class="col-3"><button class="btn btn-dark w-100 py-3 fs-4" onclick="calDisplay('.')">.</button></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Select the input element to display results
+        const result = document.getElementById("result");
+
+        // Display content on screen (Note the += to append instead of overwrite)
+        const calDisplay = (content) => {
+            result.value += content;
+        };
+
+        // Clear the entire screen (AC)
+        const clearCalDisplay = () => {
+            result.value = "";
+        };
+
+        // Delete the last character entered (C)
+        const deleteCalDisplay = () => {
+            result.value = result.value.slice(0, -1);
+        };
+
+        // Evaluate and calculate the result (=)
+        const calculateResult = () => {
+            try {
+                // Prevent evaluation if the screen is empty
+                if (result.value !== "") {
+                    // eval() parses the string and evaluates it as math
+                    result.value = eval(result.value);
+                }
+            } catch (error) {
+                // If the user enters invalid math (like "5++"), show an error
+                result.value = "Error";
+                // Clear the error message after 1.5 seconds
+                setTimeout(() => {
+                    clearCalDisplay();
+                }, 1500);
+            }
+        };
+    </script>
+</body>
+</html>
